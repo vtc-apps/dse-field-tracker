@@ -73,7 +73,7 @@ function Workspace({ session, onSignOut }) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b-[3px] border-brand bg-white">
+      <header className="sticky top-0 z-20 border-b-[3px] border-bright bg-white">
         <div className="mx-auto flex max-w-[120rem] items-center gap-4 px-4 py-2.5 sm:px-6">
           <img src={logo} alt="VTC" width="540" height="180" className="h-8 w-auto sm:h-9" />
           <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-4">

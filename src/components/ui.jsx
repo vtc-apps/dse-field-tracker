@@ -16,7 +16,7 @@ export const Field = ({ label, children }) => (
 export function DayBoxes({ dse }) {
   return (
     <div className="flex gap-[3px]" role="img" aria-label={`${dse.days_done} of ${TOTAL_DAYS} days done`}>
-      {Array.from({ length: TOTAL_DAYS }, (_, i) => <span key={i} className={`h-2.5 flex-1 border ${i < dse.days_done ? 'border-brand bg-brand' : 'border-line bg-white'}`} />)}
+      {Array.from({ length: TOTAL_DAYS }, (_, i) => <span key={i} className={`h-2.5 flex-1 border ${i < dse.days_done ? 'border-bright bg-bright' : 'border-line bg-white'}`} />)}
     </div>
   )
 }
@@ -27,9 +27,9 @@ export function Modal({ title, onClose, children, wide }) {
   return (
     <dialog ref={ref} onClose={onClose} aria-label={title}
       className={`m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-[3px] bg-white text-ink open:flex ${wide ? 'max-w-5xl' : 'max-w-xl'}`}>
-      <div className="flex items-center justify-between gap-3 bg-ink py-2.5 pr-2.5 pl-5 text-white">
+      <div className="flex items-center justify-between gap-3 bg-brand py-2.5 pr-2.5 pl-5 text-white">
         <h2 className="text-xl font-semibold">{title}</h2>
-        <button className="p-2 hover:bg-white/15 focus-visible:outline-white" onClick={() => ref.current.close()} aria-label="Close"><X className="size-5" /></button>
+        <button className="p-2 hover:bg-brand-dark focus-visible:outline-white" onClick={() => ref.current.close()} aria-label="Close"><X className="size-5" /></button>
       </div>
       <div className="overflow-y-auto p-5">{children}</div>
     </dialog>

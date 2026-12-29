@@ -35,7 +35,7 @@ export default function StlDashboard({ dses, onOpen, onSeen }) {
 function DseCard({ dse, onOpen, onSeen }) {
   const flags = attentionFlags(dse)
   return (
-    <article className={`sheet flex flex-col border-t-4 ${dse.is_new ? 'border-t-bad' : dse.status === 'completed' ? 'border-t-line' : 'border-t-brand'}`}>
+    <article className={`sheet flex flex-col border-t-4 ${dse.is_new ? 'border-t-bad' : dse.status === 'completed' ? 'border-t-line' : 'border-t-bright'}`}>
       <div className="flex items-start justify-between gap-2 px-4 pt-3">
         <div className="min-w-0">
           <h2 className="truncate text-xl leading-tight font-bold">{dse.name}</h2>

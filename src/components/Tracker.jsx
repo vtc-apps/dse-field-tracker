@@ -36,7 +36,7 @@ export default function Tracker({ dse, stls, sections, isAdmin, call, refresh, o
       </div>
       {editingDse && <DseModal dse={dse} stls={stls} sections={sections} call={call} onClose={() => setEditingDse(false)} onDone={async () => { await refresh(); setEditingDse(false) }} />}
 
-      <section className="sheet space-y-3 border-t-4 border-t-brand p-4 sm:p-5">
+      <section className="sheet space-y-3 border-t-4 border-t-bright p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-2xl font-bold">{dse.name}</h2>
@@ -81,17 +81,17 @@ function Timeline({ logs, selected, onSelect, pendingDay }) {
   return (
     <section aria-label="Training days" className="sheet flex overflow-x-auto">
       {logs.map((l) => l.status === 'present' ? (
-        <button key={l.id} aria-pressed={selected === l.id} onClick={() => onSelect(l.id)} className={`${box} border-b-4 border-b-brand ${selected === l.id ? 'bg-ink text-white' : 'bg-white hover:bg-tint'}`}>
+        <button key={l.id} aria-pressed={selected === l.id} onClick={() => onSelect(l.id)} className={`${box} border-b-4 border-b-bright ${selected === l.id ? 'bg-brand text-white' : 'bg-tint hover:bg-[#fbdccb]'}`}>
           <span className="num text-lg leading-tight font-bold">Day {l.training_day}</span>
           <span>{formatDate(l.log_date).slice(0, 6)}, {l.score_total}/100</span>
         </button>
       ) : (
-        <button key={l.id} aria-pressed={selected === l.id} onClick={() => onSelect(l.id)} className={`${box} hatch border-b-4 border-b-[#c99700] ${selected === l.id ? 'shadow-[inset_0_0_0_3px_var(--color-ink)]' : ''}`}>
+        <button key={l.id} aria-pressed={selected === l.id} onClick={() => onSelect(l.id)} className={`${box} hatch border-b-4 border-b-[#c99700] ${selected === l.id ? 'shadow-[inset_0_0_0_3px_var(--color-brand)]' : ''}`}>
           <span className="num text-lg leading-tight font-bold">STL Absent</span><span>{formatDate(l.log_date).slice(0, 6)}</span>
         </button>
       ))}
       {pendingDay && (
-        <button ref={pendingRef} aria-pressed={!selected} onClick={() => onSelect(null)} className={`${box} border-b-4 border-b-ink ${!selected ? 'bg-ink text-white' : 'bg-white hover:bg-tint'}`}>
+        <button ref={pendingRef} aria-pressed={!selected} onClick={() => onSelect(null)} className={`${box} border-b-4 border-b-bright ${!selected ? 'bg-brand text-white' : 'bg-white hover:bg-tint'}`}>
           <span className="num text-lg leading-tight font-bold">Day {pendingDay}</span><span>Pending</span>
         </button>
       )}
@@ -208,7 +208,7 @@ function DayForm({ day, value: { scores, checklist, remarks }, onChange, childre
         <div>
           <Field label={`Day ${day} remarks`}><textarea className="field min-h-24" maxLength={2000} value={remarks} onChange={(e) => onChange({ remarks: e.target.value })} placeholder="How did the DSE do today?" /></Field>
           <div className="mt-2 flex flex-wrap gap-2">
-            {CHIPS.map((chip) => <button key={chip} disabled={remarks.includes(chip)} onClick={() => onChange({ remarks: remarks.trim() ? `${remarks.trim()}, ${chip}` : chip })} className="rounded-[3px] border border-line bg-paper px-2.5 py-1.5 text-sm font-medium hover:bg-tint">+ {chip}</button>)}
+            {CHIPS.map((chip) => <button key={chip} disabled={remarks.includes(chip)} onClick={() => onChange({ remarks: remarks.trim() ? `${remarks.trim()}, ${chip}` : chip })} className="rounded-[3px] border border-line bg-tint px-2.5 py-1.5 text-sm font-medium hover:bg-tint">+ {chip}</button>)}
           </div>
         </div>
         {children}
@@ -319,7 +319,7 @@ function ScoreInput({ category, value, onChange }) {
     <div>
       <div className="flex items-baseline justify-between gap-2"><label htmlFor={id} className="font-semibold">{category.label} <span className="text-sm font-normal text-muted">{category.hint}</span></label><span className="shrink-0 tabular-nums"><b>{value ?? '–'}</b><span className="text-muted">/25</span></span></div>
       <input id={id} type="range" min="0" max="25" value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} className="my-1.5 h-6 w-full" />
-      <div className="grid grid-cols-6 border border-[#958d87]">{[0, 5, 10, 15, 20, 25].map((n) => <button key={n} aria-label={`${category.label} ${n}`} aria-pressed={value === n} onClick={() => onChange(n)} className={`num border-r border-line py-1.5 font-semibold last:border-r-0 ${value === n ? 'bg-brand text-white' : 'hover:bg-tint'}`}>{n}</button>)}</div>
+      <div className="grid grid-cols-6 border border-[#c98a6c]">{[0, 5, 10, 15, 20, 25].map((n) => <button key={n} aria-label={`${category.label} ${n}`} aria-pressed={value === n} onClick={() => onChange(n)} className={`num border-r border-line py-1.5 font-semibold last:border-r-0 ${value === n ? 'bg-brand text-white' : 'hover:bg-tint'}`}>{n}</button>)}</div>
     </div>
   )
 }

@@ -6,17 +6,18 @@
 @import 'tailwindcss';
 
 /* Modelled on a printed training register: white sheets, ruled lines, square
-   corners. The orange comes from the VTC logo. Statuses stay clear of it: hatched
-   yellow means STL absent, crimson means act on it, black marks the open day. */
+   corners. Everything is white or the orange of the VTC logo, except two
+   statuses: hatched yellow means STL absent, crimson means act on it. */
 @theme {
   --font-sans: Barlow, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --font-head: 'Barlow Semi Condensed', Barlow, 'Segoe UI', sans-serif;
-  --color-paper: #f2f2f1;
+  --color-paper: #ffffff;
   --color-ink: #231b17;
   --color-muted: #5f5853;
-  --color-line: #d2cdc9;
-  --color-brand: #c43e0a;
-  --color-brand-dark: #9c2f05;
+  --color-line: #f0c9b5;
+  --color-brand: #d24408; /* dark enough for white text */
+  --color-bright: #f7701d; /* the logo orange, for areas without text */
+  --color-brand-dark: #b03705;
   --color-tint: #fdeee6;
   --color-warn: #7a4f00;
   --color-warn-bg: #ffdf80;
@@ -44,17 +45,17 @@
 }
 @utility num { font-family: var(--font-head); font-variant-numeric: tabular-nums; }
 @utility field {
-  @apply w-full rounded-[3px] border border-[#958d87] bg-white px-3 py-2 text-base text-ink placeholder:text-[#736b66] focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
+  @apply w-full rounded-[3px] border border-[#c98a6c] bg-white px-3 py-2 text-base text-ink placeholder:text-[#736b66] focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-[3px] border px-4 py-2 text-[0.95rem] font-semibold whitespace-nowrap;
 }
 @utility btn-primary { @apply btn border-brand bg-brand text-white hover:bg-brand-dark; }
-@utility btn-quiet { @apply btn border-[#958d87] bg-white text-ink hover:bg-paper; }
+@utility btn-quiet { @apply btn border-[#c98a6c] bg-white text-brand hover:bg-tint; }
 
 /* New assignments blink until the STL has seen them. */
 @keyframes blink { 50% { background-color: var(--color-bad-bg); color: var(--color-bad); } }
 @utility blink { @apply bg-bad text-white; animation: blink 1.2s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 
-dialog::backdrop { background: rgb(35 27 23 / 0.55); }
+dialog::backdrop { background: rgb(110 35 5 / 0.45); }

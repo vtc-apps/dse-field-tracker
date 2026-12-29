@@ -64,7 +64,7 @@ function Tile({ label, value, alert, onClick }) {
 const Table = ({ head, children }) => (
   <div className="sheet overflow-x-auto">
     <table className="w-full text-left">
-      <thead className="border-b-2 border-brand text-sm"><tr>{head.map((h) => <th key={h} className="px-3 py-2 font-semibold whitespace-nowrap">{h}</th>)}</tr></thead>
+      <thead className="bg-brand text-sm text-white"><tr>{head.map((h) => <th key={h} className="px-3 py-2 font-semibold whitespace-nowrap">{h}</th>)}</tr></thead>
       <tbody className="[&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_td]:whitespace-nowrap [&_td]:tabular-nums">{children}</tbody>
     </table>
   </div>
