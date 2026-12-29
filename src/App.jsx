@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import logo from './assets/vtc-logo.webp'
 import { isDemo, onChange, rpc } from './lib/api.js'
 import { ErrorNote, Loading } from './components/ui.jsx'
 import Login from './components/Login.jsx'
@@ -72,16 +73,17 @@ function Workspace({ session, onSignOut }) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 bg-brand text-white">
+      <header className="sticky top-0 z-20 border-b-[3px] border-brand bg-white">
         <div className="mx-auto flex max-w-[120rem] items-center gap-4 px-4 py-2.5 sm:px-6">
+          <img src={logo} alt="VTC" width="540" height="180" className="h-8 w-auto sm:h-9" />
           <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-4">
-            <h1 className="truncate text-xl font-bold">VTC Tradewings <span className="hidden font-semibold sm:inline">DSE Field Tracker</span></h1>
-            <p className="truncate text-sm text-[#cfe3db]">{session.name}{session.branch && `, ${session.branch}`}</p>
+            <h1 className="sr-only truncate text-xl leading-tight font-bold sm:not-sr-only">DSE Field Tracker</h1>
+            <p className="text-sm leading-tight font-semibold sm:truncate sm:font-normal sm:text-muted">{session.name}{session.branch && `, ${session.branch}`}</p>
           </div>
-          <button className="py-1.5 font-semibold underline-offset-4 hover:underline focus-visible:outline-white" onClick={() => setShowSyllabus(true)} aria-label="View full 12-day syllabus">
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={() => setShowSyllabus(true)} aria-label="View full 12-day syllabus">
             <span className="hidden sm:inline">View Full 12-Day Syllabus</span><span className="sm:hidden">Syllabus</span>
           </button>
-          <button className="py-1.5 font-semibold underline-offset-4 hover:underline focus-visible:outline-white" onClick={logout}>Log out</button>
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={logout}>Log out</button>
         </div>
       </header>
 

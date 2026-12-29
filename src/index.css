@@ -6,21 +6,22 @@
 @import 'tailwindcss';
 
 /* Modelled on a printed training register: white sheets, ruled lines, square
-   corners, one company green. Yellow means STL absent, red means act on it. */
+   corners. The orange comes from the VTC logo. Statuses stay clear of it: hatched
+   yellow means STL absent, crimson means act on it, black marks the open day. */
 @theme {
   --font-sans: Barlow, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --font-head: 'Barlow Semi Condensed', Barlow, 'Segoe UI', sans-serif;
-  --color-paper: #eef1ef;
-  --color-ink: #17211d;
-  --color-muted: #55625c;
-  --color-line: #c6cfca;
-  --color-brand: #0b5a47;
-  --color-brand-dark: #07412f;
-  --color-tint: #e0ece7;
+  --color-paper: #f2f2f1;
+  --color-ink: #231b17;
+  --color-muted: #5f5853;
+  --color-line: #d2cdc9;
+  --color-brand: #c43e0a;
+  --color-brand-dark: #9c2f05;
+  --color-tint: #fdeee6;
   --color-warn: #7a4f00;
-  --color-warn-bg: #ffe69a;
-  --color-bad: #b3261e;
-  --color-bad-bg: #fbe4e1;
+  --color-warn-bg: #ffdf80;
+  --color-bad: #a3093d;
+  --color-bad-bg: #fbe3ea;
 }
 
 @layer base {
@@ -38,19 +39,22 @@
 }
 
 @utility sheet { @apply border border-line bg-white; }
+@utility hatch {
+  background: repeating-linear-gradient(135deg, #ffdf80 0 6px, #ffd257 6px 12px);
+}
 @utility num { font-family: var(--font-head); font-variant-numeric: tabular-nums; }
 @utility field {
-  @apply w-full rounded-[3px] border border-[#8c9993] bg-white px-3 py-2 text-base text-ink placeholder:text-[#6c7872] focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
+  @apply w-full rounded-[3px] border border-[#958d87] bg-white px-3 py-2 text-base text-ink placeholder:text-[#736b66] focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-[3px] border px-4 py-2 text-[0.95rem] font-semibold whitespace-nowrap;
 }
 @utility btn-primary { @apply btn border-brand bg-brand text-white hover:bg-brand-dark; }
-@utility btn-quiet { @apply btn border-[#8c9993] bg-white text-ink hover:bg-paper; }
+@utility btn-quiet { @apply btn border-[#958d87] bg-white text-ink hover:bg-paper; }
 
 /* New assignments blink until the STL has seen them. */
 @keyframes blink { 50% { background-color: var(--color-bad-bg); color: var(--color-bad); } }
 @utility blink { @apply bg-bad text-white; animation: blink 1.2s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 
-dialog::backdrop { background: rgb(12 24 19 / 0.55); }
+dialog::backdrop { background: rgb(35 27 23 / 0.55); }

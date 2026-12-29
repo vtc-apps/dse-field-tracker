@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Eye, EyeOff } from 'lucide-react'
 import { SYLLABUS } from '../data/syllabus.js'
+import logo from '../assets/vtc-logo.webp'
 import { onChange, rpc } from '../lib/api.js'
 import { ErrorNote, Field } from './ui.jsx'
 
@@ -67,14 +68,14 @@ export default function Login({ notice, onSignIn }) {
 
   return (
     <main className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <section className="bg-brand px-5 py-6 text-white lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
+      <section className="border-b-4 border-brand bg-white px-5 py-6 lg:flex lg:flex-col lg:justify-between lg:border-r-4 lg:border-b-0 lg:px-12 lg:py-12">
         <div>
-          <p className="text-lg font-semibold text-[#cfe3db]">VTC Tradewings</p>
-          <h1 className="mt-1 text-3xl leading-tight font-bold lg:text-5xl">DSE Field Tracker</h1>
-          <p className="mt-2 text-[#cfe3db] lg:text-lg">12-day on-field training for P&amp;G distribution</p>
+          <img src={logo} alt="VTC Tradewings" width="540" height="180" className="h-12 w-auto lg:h-24" />
+          <h1 className="mt-4 lg:mt-8 text-3xl leading-tight font-bold lg:text-5xl">DSE Field Tracker</h1>
+          <p className="mt-1 text-muted lg:mt-2 lg:text-lg">12-day on-field training for P&amp;G distribution</p>
         </div>
-        <ol className="mt-10 hidden max-w-lg border-t border-white/25 lg:block">
-          {SYLLABUS.map((day, i) => <li key={i} className="flex gap-4 border-b border-white/25 py-1.5"><span className="num w-14 font-semibold text-[#cfe3db]">Day {i + 1}</span>{day.title}</li>)}
+        <ol className="mt-10 hidden max-w-lg border-t border-line lg:block">
+          {SYLLABUS.map((day, i) => <li key={i} className="flex gap-4 border-b border-line py-1.5"><span className="num w-14 font-semibold text-brand">Day {i + 1}</span>{day.title}</li>)}
         </ol>
       </section>
       <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-5 px-5 py-8 lg:self-center" noValidate>
@@ -91,7 +92,7 @@ export default function Login({ notice, onSignIn }) {
           </Field>
           {chosen?.new_count > 0 && <p className="mt-2"><NewBadge count={chosen.new_count} /></p>}
           {open && !isAdmin && (
-            <ul ref={listRef} id="stl-list" role="listbox" tabIndex={-1} className="absolute top-full z-10 -mt-px max-h-80 w-full overflow-y-auto border border-[#8c9993] bg-white shadow-lg">
+            <ul ref={listRef} id="stl-list" role="listbox" tabIndex={-1} className="absolute top-full z-10 -mt-px max-h-80 w-full overflow-y-auto border border-[#958d87] bg-white shadow-lg">
               {matches.map((s, i) => (
                 <li key={s.id} id={`stl-${s.id}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); pick(s) }}
                   className={`flex cursor-pointer items-center gap-2 border-b border-line px-3 py-2.5 last:border-0 hover:bg-tint ${i === active ? 'bg-tint' : ''}`}>
