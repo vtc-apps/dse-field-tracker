@@ -66,3 +66,7 @@ To set up another project: run the migrations in order, then copy `supabase/seed
 - The admin can edit a DSE's details, move them to another STL, correct a saved day (stamped `edited_at`) and remove an absence marked by mistake.
 - A DSE is flagged after 2 STL absences or when the average is below 50%.
 - The categories are in `src/lib/training.js` and the syllabus is in `src/data/syllabus.js`.
+
+## Hindi and English
+
+The button at the top switches the whole app and is remembered on that device. English is the default. Interface Hindi is in `src/lib/hi.js`, and the 12 days are in `src/data/syllabus.hi.js`, which must keep the same items in the same order as `syllabus.js` because ticks are saved by position (`npm test` checks this). The CSV report is always in English.

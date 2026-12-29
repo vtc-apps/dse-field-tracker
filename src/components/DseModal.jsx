@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { t } from '../lib/i18n.js'
 import { today } from '../lib/training.js'
 import { ErrorNote, Field, Modal } from './ui.jsx'
 
@@ -33,24 +34,24 @@ export default function DseModal({ dse, stls, sections, call, onDone, onClose })
   return (
     <Modal title={dse ? 'Edit DSE' : 'Assign New DSE'} onClose={onClose}>
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-        <Field label="Employee code"><input className="field uppercase" required minLength={2} maxLength={20} pattern="\s*[A-Za-z0-9\/\-]+\s*" title="Letters, numbers, / and - only" value={form.code} onChange={set('code')} /></Field>
+        <Field label="Employee code"><input className="field uppercase" required minLength={2} maxLength={20} pattern="\s*[A-Za-z0-9\/\-]+\s*" title={t('Letters, numbers, / and - only')} value={form.code} onChange={set('code')} /></Field>
         <Field label="Full name"><input className="field" required minLength={2} maxLength={80} value={form.name} onChange={set('name')} /></Field>
-        <Field label="Mobile number"><input className="field" required type="tel" inputMode="numeric" maxLength={10} pattern="[6-9][0-9]{9}" title="10-digit mobile number" value={form.mobile} onChange={set('mobile')} /></Field>
+        <Field label="Mobile number"><input className="field" required type="tel" inputMode="numeric" maxLength={10} pattern="[6-9][0-9]{9}" title={t('10-digit mobile number')} value={form.mobile} onChange={set('mobile')} /></Field>
         <Field label="Section / batch">
           <select className="field" value={form.section} onChange={set('section')}>
             {[...new Set([...PRESET_SECTIONS, ...sections])].map((s) => <option key={s}>{s}</option>)}
-            <option value={CUSTOM}>Custom name</option>
+            <option value={CUSTOM}>{t('Custom name')}</option>
           </select>
         </Field>
         {form.section === CUSTOM && <div className="sm:col-span-2"><Field label="Custom section, batch or route name"><input className="field" required maxLength={60} value={form.custom} onChange={set('custom')} autoFocus /></Field></div>}
-        <Field label="Branch filter"><select className="field" value={form.branch} onChange={set('branch')}><option value="">All branches</option>{branches.map((b) => <option key={b}>{b}</option>)}</select></Field>
-        <Field label="STL"><select className="field" required value={form.stl} onChange={set('stl')}><option value="">Select STL</option>{options.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.branch})</option>)}</select></Field>
+        <Field label="Branch filter"><select className="field" value={form.branch} onChange={set('branch')}><option value="">{t('All branches')}</option>{branches.map((b) => <option key={b}>{b}</option>)}</select></Field>
+        <Field label="STL"><select className="field" required value={form.stl} onChange={set('stl')}><option value="">{t('Select STL')}</option>{options.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.branch})</option>)}</select></Field>
         <Field label="Date of joining (DOJ)"><input className="field" required type="date" value={form.doj} onChange={set('doj')} /></Field>
         <Field label="Training start date"><input className="field" required type="date" min={form.doj} value={form.start} onChange={set('start')} /></Field>
         <div className="space-y-3 sm:col-span-2">
-          {dse && form.stl !== dse.stl_id && <p className="bg-warn-bg px-3 py-2 text-sm">The new STL gets a NEW ASSIGNED alert, and the current STL loses access to this DSE.</p>}
+          {dse && form.stl !== dse.stl_id && <p className="bg-warn-bg px-3 py-2 text-sm">{t('The new STL gets a NEW ASSIGNED alert, and the current STL loses access to this DSE.')}</p>}
           <ErrorNote>{error}</ErrorNote>
-          <button className="btn-primary w-full py-3 text-base" disabled={busy}>{dse ? 'Save changes' : 'Assign DSE'}</button>
+          <button className="btn-primary w-full py-3 text-base" disabled={busy}>{t(dse ? 'Save changes' : 'Assign DSE')}</button>
         </div>
       </form>
     </Modal>

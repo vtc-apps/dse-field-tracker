@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import logo from './assets/vtc-logo.webp'
 import { isDemo, onChange, rpc } from './lib/api.js'
-import { ErrorNote, Loading } from './components/ui.jsx'
+import { getLang, setLang, t } from './lib/i18n.js'
+import { ErrorNote, LangToggle, Loading } from './components/ui.jsx'
 import Login from './components/Login.jsx'
 import AdminDashboard from './components/AdminDashboard.jsx'
 import StlDashboard from './components/StlDashboard.jsx'
@@ -14,25 +15,31 @@ const saved = () => { try { return JSON.parse(localStorage.getItem(SESSION)) } c
 export default function App() {
   const [session, setSession] = useState(saved)
   const [notice, setNotice] = useState('')
+  // Text is read through t() at render, so redrawing from here switches everything.
+  const [lang, setLangState] = useState(getLang)
+  useEffect(() => setLang(lang), [lang])
+  const pickLang = (next) => { setLang(next); setLangState(next) }
 
   const signIn = (s) => { localStorage.setItem(SESSION, JSON.stringify(s)); setNotice(''); setSession(s) }
   const signOut = useCallback((message = '') => { localStorage.removeItem(SESSION); setNotice(message); setSession(null) }, [])
+
+  const toggle = <LangToggle value={lang} onChange={pickLang} />
 
   return (
     <>
       {isDemo && (
         <p className="bg-warn-bg px-4 py-1.5 text-center text-sm font-semibold">
-          Demo mode: Supabase keys are missing, so data stays in this browser. Log in as admin / demo, or Demo STL One / demo1.
+          {t('Demo mode: Supabase keys are missing, so data stays in this browser. Log in as admin / demo, or Demo STL One / demo1.')}
         </p>
       )}
       {session
-        ? <Workspace key={session.token} session={session} onSignOut={signOut} />
-        : <Login notice={notice} onSignIn={signIn} />}
+        ? <Workspace key={session.token} session={session} onSignOut={signOut} toggle={toggle} />
+        : <Login notice={notice} onSignIn={signIn} toggle={toggle} />}
     </>
   )
 }
 
-function Workspace({ session, onSignOut }) {
+function Workspace({ session, onSignOut, toggle }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [openId, setOpenId] = useState(null)
@@ -74,16 +81,17 @@ function Workspace({ session, onSignOut }) {
   return (
     <>
       <header className="sticky top-0 z-20 border-b-[3px] border-bright bg-white">
-        <div className="mx-auto flex max-w-[120rem] items-center gap-4 px-4 py-2.5 sm:px-6">
-          <img src={logo} alt="VTC" width="540" height="180" className="h-8 w-auto sm:h-9" />
-          <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-4">
-            <h1 className="sr-only truncate text-xl leading-tight font-bold sm:not-sr-only">DSE Field Tracker</h1>
+        <div className="mx-auto flex max-w-[120rem] flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-2 sm:flex-nowrap sm:px-6 sm:py-2.5">
+          <img src={logo} alt="VTC" width="540" height="180" className="mr-auto h-8 w-auto sm:mr-0 sm:h-9" />
+          <div className="order-last min-w-0 basis-full sm:order-none sm:flex sm:flex-1 sm:basis-0 sm:items-baseline sm:gap-4">
+            <h1 className="sr-only truncate text-xl leading-tight font-bold sm:not-sr-only">{t('DSE Field Tracker')}</h1>
             <p className="text-sm leading-tight font-semibold sm:truncate sm:font-normal sm:text-muted">{session.name}{session.branch && `, ${session.branch}`}</p>
           </div>
-          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={() => setShowSyllabus(true)} aria-label="View full 12-day syllabus">
-            <span className="hidden sm:inline">View Full 12-Day Syllabus</span><span className="sm:hidden">Syllabus</span>
+          {toggle}
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={() => setShowSyllabus(true)} aria-label={t('View full 12-day syllabus')}>
+            <span className="hidden sm:inline">{t('View Full 12-Day Syllabus')}</span><span className="sm:hidden">{t('Syllabus')}</span>
           </button>
-          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={logout}>Log out</button>
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline" onClick={logout}>{t('Log out')}</button>
         </div>
       </header>
 

@@ -3,14 +3,19 @@
 @import '@fontsource/barlow/latin-600.css';
 @import '@fontsource/barlow-semi-condensed/latin-600.css';
 @import '@fontsource/barlow-semi-condensed/latin-700.css';
+/* Hindi. The browser only downloads these when Hindi text is on screen. */
+@import '@fontsource/mukta/devanagari-400.css';
+@import '@fontsource/mukta/devanagari-500.css';
+@import '@fontsource/mukta/devanagari-600.css';
+@import '@fontsource/mukta/devanagari-700.css';
 @import 'tailwindcss';
 
 /* Modelled on a printed training register: white sheets, ruled lines, square
    corners. Everything is white or the orange of the VTC logo, except two
    statuses: hatched yellow means STL absent, crimson means act on it. */
 @theme {
-  --font-sans: Barlow, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
-  --font-head: 'Barlow Semi Condensed', Barlow, 'Segoe UI', sans-serif;
+  --font-sans: Barlow, Mukta, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-head: 'Barlow Semi Condensed', Barlow, Mukta, 'Segoe UI', sans-serif;
   --color-paper: #ffffff;
   --color-ink: #231b17;
   --color-muted: #5f5853;

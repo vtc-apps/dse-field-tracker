@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { attentionFlags, avgScore, buildCsv, nextOpenDate, projectedCompletion } from '../src/lib/training.js'
+import { readFileSync, readdirSync } from 'node:fs'
 import { SYLLABUS } from '../src/data/syllabus.js'
+import { SYLLABUS_HI } from '../src/data/syllabus.hi.js'
+import { toHindi } from '../src/lib/i18n.js'
 
 const dse = (extra) => ({ id: 'd', stl_id: 's', name: 'A', status: 'active', training_start_date: '2027-01-01', days_done: 0, absent_count: 0, last_log_date: null, last_present_date: null, total_score: 0, ...extra })
 
@@ -55,4 +58,28 @@ test('CSV quotes commas and neutralises formulas', () => {
 test('the syllabus covers 12 days', () => {
   assert.equal(SYLLABUS.length, 12)
   assert.ok(SYLLABUS.every((d) => d.items.length >= 4))
+})
+
+test('the Hindi syllabus matches the English one item for item', () => {
+  // Ticks are saved by day and position, so both languages must line up.
+  assert.deepEqual(SYLLABUS_HI.map((d) => d.items.length), SYLLABUS.map((d) => d.items.length))
+  SYLLABUS_HI.forEach((d, day) => d.items.forEach(([topic, detail], i) => {
+    assert.ok(topic, `day ${day + 1} item ${i + 1}`)
+    assert.equal(!!detail, !!SYLLABUS[day].items[i][1], `day ${day + 1} item ${i + 1}`)
+  }))
+})
+
+test('every message the database can send has Hindi', () => {
+  const dir = new URL('../supabase/migrations/', import.meta.url)
+  const sql = readdirSync(dir).map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n')
+  const messages = [...sql.matchAll(/(?:raise exception|'error',) '([^']+)'/g)].map((m) => m[1].replaceAll('%', '7'))
+  assert.ok(messages.length > 25)
+  assert.deepEqual(messages.filter((m) => !toHindi(m)), [])
+})
+
+test('Hindi text with values in it picks the most specific wording', () => {
+  assert.equal(toHindi('Day 4'), 'दिन 4')
+  assert.equal(toHindi('Day 4 OJT Checklist'), 'दिन 4 OJT चेकलिस्ट')
+  assert.equal(toHindi('Day 4 must be dated after Day 3.'), 'दिन 4 की तारीख दिन 3 के बाद होनी चाहिए।')
+  assert.equal(toHindi('Rohit Kumar'), null)
 })

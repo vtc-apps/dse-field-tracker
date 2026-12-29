@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Eye, EyeOff } from 'lucide-react'
-import { SYLLABUS } from '../data/syllabus.js'
 import logo from '../assets/vtc-logo.webp'
+import { syllabus, t } from '../lib/i18n.js'
 import { onChange, rpc } from '../lib/api.js'
 import { ErrorNote, Field } from './ui.jsx'
 
 const NewBadge = ({ count }) => count > 0 && (
   <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-bad">
-    <span className="size-2 rounded-full bg-bad" />({count} NEW)
+    <span className="size-2 rounded-full bg-bad" />{t(`(${count} NEW)`)}
   </span>
 )
 
-export default function Login({ notice, onSignIn }) {
+export default function Login({ notice, onSignIn, toggle }) {
   const [stls, setStls] = useState([])
   const [name, setName] = useState('')
   const [stlId, setStlId] = useState(null)
@@ -70,23 +70,26 @@ export default function Login({ notice, onSignIn }) {
     <main className="min-h-dvh bg-bright lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <section className="bg-white px-5 py-6 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
         <div>
-          <img src={logo} alt="VTC Tradewings" width="540" height="180" className="h-12 w-auto lg:h-24" />
-          <h1 className="mt-4 lg:mt-8 text-3xl leading-tight font-bold lg:text-5xl">DSE Field Tracker</h1>
-          <p className="mt-1 text-muted lg:mt-2 lg:text-lg">12-day on-field training for P&amp;G distribution</p>
+          <div className="flex items-start justify-between gap-4">
+            <img src={logo} alt="VTC Tradewings" width="540" height="180" className="h-12 w-auto lg:h-24" />
+            {toggle}
+          </div>
+          <h1 className="mt-4 lg:mt-8 text-3xl leading-tight font-bold lg:text-5xl">{t('DSE Field Tracker')}</h1>
+          <p className="mt-1 text-muted lg:mt-2 lg:text-lg">{t('12-day on-field training for P&G distribution')}</p>
         </div>
         <ol className="mt-10 hidden max-w-lg border-t border-line lg:block">
-          {SYLLABUS.map((day, i) => <li key={i} className="flex gap-4 border-b border-line py-1.5"><span className="num w-14 font-semibold text-brand">Day {i + 1}</span>{day.title}</li>)}
+          {syllabus().map((day, i) => <li key={i} className="flex gap-4 border-b border-line py-1.5"><span className="num w-16 shrink-0 font-semibold text-brand">{t(`Day ${i + 1}`)}</span>{day.title}</li>)}
         </ol>
       </section>
       <div className="px-4 py-6 lg:self-center">
       <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-5 rounded-[3px] bg-white p-5 sm:p-8" noValidate>
-        <h2 className="text-2xl font-bold">Log in</h2>
+        <h2 className="text-2xl font-bold">{t('Log in')}</h2>
         <div className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
           <Field label="Name">
             <span className="relative block">
               <input className="field pr-10" role="combobox" aria-expanded={open} aria-controls="stl-list" autoComplete="off"
                 aria-activedescendant={open && matches[active] ? `stl-${matches[active].id}` : undefined}
-                placeholder="Select or type your name" value={name} onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={onKeyDown}
+                placeholder={t('Select or type your name')} value={name} onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={onKeyDown}
                 onChange={(e) => { setName(e.target.value); setStlId(null); setActive(0); setOpen(true); setError('') }} />
               <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted" />
             </span>
@@ -101,7 +104,7 @@ export default function Login({ notice, onSignIn }) {
                   <NewBadge count={s.new_count} />
                 </li>
               ))}
-              {!matches.length && <li className="px-3 py-2.5 text-sm text-muted">{listError || (stls.length ? 'No name matches.' : 'Loading names')}</li>}
+              {!matches.length && <li className="px-3 py-2.5 text-sm text-muted">{t(listError || (stls.length ? 'No name matches.' : 'Loading names'))}</li>}
             </ul>
           )}
         </div>
@@ -109,13 +112,13 @@ export default function Login({ notice, onSignIn }) {
           <span className="relative block">
             <input ref={passwordRef} className="field pr-12" type={show ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none"
               aria-invalid={!!error} aria-describedby="login-error" value={password} onChange={(e) => { setPassword(e.target.value); setError('') }} />
-            <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute top-1/2 right-1.5 -translate-y-1/2 p-2 text-muted hover:text-ink">
+            <button type="button" onClick={() => setShow(!show)} aria-label={t(show ? 'Hide password' : 'Show password')} className="absolute top-1/2 right-1.5 -translate-y-1/2 p-2 text-muted hover:text-ink">
               {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
             </button>
           </span>
         </Field>
         <div id="login-error"><ErrorNote>{error}</ErrorNote></div>
-        <button className="btn-primary w-full py-3 text-base" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+        <button className="btn-primary w-full py-3 text-base" disabled={busy}>{t(busy ? 'Logging in…' : 'Log in')}</button>
       </form>
       </div>
     </main>

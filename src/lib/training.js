@@ -16,8 +16,8 @@ export function addDays(iso, n) {
   return d.toISOString().slice(0, 10)
 }
 
-export const formatDate = (iso) => iso
-  ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' })
+export const formatDate = (iso, locale = 'en-GB') => iso
+  ? new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' })
   : '–'
 
 const later = (a, b) => (a > b ? a : b)
