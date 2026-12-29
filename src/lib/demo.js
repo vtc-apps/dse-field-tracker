@@ -1,7 +1,7 @@
 // Local fallback, used only when the Supabase keys are missing. It holds made-up
 // people in this browser's localStorage and follows the same rules as the
 // database functions in supabase/migrations.
-import { addDays, today, TOTAL_DAYS } from './training.js'
+import { addDays, isSunday, today, TOTAL_DAYS } from './training.js'
 
 const KEY = 'dse-demo'
 const id = () => crypto.randomUUID()
@@ -21,12 +21,13 @@ function seed() {
 const read = () => JSON.parse(localStorage.getItem(KEY)) ?? write(seed())
 const write = (db) => { localStorage.setItem(KEY, JSON.stringify(db)); return db }
 
-function logDate(db, dseId, date) {
+function logDate(db, dseId, date, logId) {
   const dse = db.dses.find((d) => d.id === dseId) ?? fail('This DSE is not assigned to you.')
-  if (dse.status === 'completed') fail('This DSE has already completed all 12 days.')
+  if (dse.status === 'completed' && !logId) fail('This DSE has already completed all 12 days.')
   if (date > today()) fail('You cannot log a future date.')
   if (date < dse.training_start_date) fail('That date is before the training start date.')
-  if (db.logs.some((l) => l.dse_id === dseId && l.log_date === date)) fail('That date is already logged and locked.')
+  if (isSunday(date)) fail('Sundays are not training days. Choose another date.')
+  if (db.logs.some((l) => l.dse_id === dseId && l.log_date === date && l.id !== logId)) fail('That date is already logged and locked.')
   return dse
 }
 
@@ -54,7 +55,7 @@ export const demoRpc = {
         const logs = db.logs.filter((l) => l.dse_id === d.id)
         const present = logs.filter((l) => l.status === 'present')
         const last = (ls) => ls.map((l) => l.log_date).sort().at(-1) ?? null
-        return { ...d, days_done: present.length, absent_count: logs.length - present.length, last_log_date: last(logs), last_present_date: last(present) }
+        return { ...d, days_done: present.length, absent_count: logs.length - present.length, last_log_date: last(logs), last_present_date: last(present), skip_sundays: true }
       }),
     }
   },
@@ -68,6 +69,39 @@ export const demoRpc = {
       date_of_joining: p.p_date_of_joining, training_start_date: p.p_training_start_date, is_new: true,
       assigned_at: new Date().toISOString(), status: 'active', total_score: 0, completed_at: null,
     })
+    write(db)
+  },
+  update_dse(p) {
+    const db = read()
+    const emp_code = p.p_emp_code.trim().toUpperCase()
+    if (db.dses.some((d) => d.emp_code === emp_code && d.id !== p.p_dse_id)) fail(`Employee code ${emp_code} is already assigned.`)
+    if (db.logs.some((l) => l.dse_id === p.p_dse_id && l.log_date < p.p_training_start_date)) fail('Training cannot start after the first logged date.')
+    const dse = db.dses.find((d) => d.id === p.p_dse_id)
+    if (dse.stl_id !== p.p_stl_id) Object.assign(dse, { is_new: dse.status === 'active', assigned_at: new Date().toISOString() })
+    Object.assign(dse, {
+      emp_code, name: p.p_name.trim(), mobile: p.p_mobile, section: p.p_section.trim(), stl_id: p.p_stl_id,
+      date_of_joining: p.p_date_of_joining, training_start_date: p.p_training_start_date,
+    })
+    write(db)
+  },
+  edit_day({ p_log_id, p_date, p_scores, p_checklist, p_remarks }) {
+    const db = read()
+    const log = db.logs.find((l) => l.id === p_log_id)
+    const dse = logDate(db, log.dse_id, p_date, log.id)
+    const days = db.logs.filter((l) => l.dse_id === dse.id && l.training_day)
+    if (days.some((l) => (l.training_day < log.training_day && l.log_date >= p_date) || (l.training_day > log.training_day && l.log_date <= p_date))) {
+      fail(`Day ${log.training_day} must stay between the days before and after it.`)
+    }
+    Object.assign(log, {
+      log_date: p_date, score_total: Object.values(p_scores).reduce((a, b) => a + b, 0), score_breakdown: p_scores,
+      checklist_status: p_checklist, remarks: p_remarks.trim() || null, edited_at: new Date().toISOString(),
+    })
+    dse.total_score = days.reduce((n, l) => n + l.score_total, 0)
+    write(db)
+  },
+  remove_absence({ p_log_id }) {
+    const db = read()
+    db.logs = db.logs.filter((l) => l.id !== p_log_id)
     write(db)
   },
   mark_seen({ p_dse_id }) {

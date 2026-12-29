@@ -22,19 +22,32 @@ export const formatDate = (iso) => iso
 
 const later = (a, b) => (a > b ? a : b)
 
-// The next date that can still be logged: today, or tomorrow once today is logged.
-export function nextOpenDate(dse, now = today()) {
-  const open = dse.last_log_date && dse.last_log_date >= now ? addDays(dse.last_log_date, 1) : now
-  return later(open, dse.training_start_date)
+export const isSunday = (iso) => new Date(`${iso}T00:00:00Z`).getUTCDay() === 0
+
+// The nth training date counting from `iso`, which is the 1st unless it is a
+// skipped Sunday. dse.skip_sundays comes from the database, the only switch.
+function nthTrainingDate(iso, n, skipSundays) {
+  let date = iso
+  for (;;) {
+    if (!(skipSundays && isSunday(date)) && --n <= 0) return date
+    date = addDays(date, 1)
+  }
 }
 
-// Start + 11 days + 1 per absent day. Dates left unlogged also push it out, so
+// The next date that can still be logged: today, or the next training date once
+// today is logged.
+export function nextOpenDate(dse, now = today()) {
+  const open = dse.last_log_date && dse.last_log_date >= now ? addDays(dse.last_log_date, 1) : now
+  return nthTrainingDate(later(open, dse.training_start_date), 1, dse.skip_sundays)
+}
+
+// The 12th training date, + 1 training date per absent day. Dates left unlogged also push it out, so
 // the projection is never earlier than the pending days can actually finish.
 export function projectedCompletion(dse, now = today()) {
   if (dse.status === 'completed') return dse.last_present_date
   return later(
-    addDays(dse.training_start_date, TOTAL_DAYS - 1 + dse.absent_count),
-    addDays(nextOpenDate(dse, now), TOTAL_DAYS - dse.days_done - 1),
+    nthTrainingDate(dse.training_start_date, TOTAL_DAYS + dse.absent_count, dse.skip_sundays),
+    nthTrainingDate(nextOpenDate(dse, now), TOTAL_DAYS - dse.days_done, dse.skip_sundays),
   )
 }
 

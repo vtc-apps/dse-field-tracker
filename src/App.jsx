@@ -89,7 +89,7 @@ function Workspace({ session, onSignOut }) {
         <ErrorNote>{error}</ErrorNote>
         {!data ? !error && <Loading />
           : <>
-              {openDse && <Tracker key={openDse.id} dse={openDse} stl={data.stls.find((s) => s.id === openDse.stl_id)} isAdmin={isAdmin} call={call} refresh={refresh} onBack={() => setOpenId(null)} />}
+              {openDse && <Tracker key={openDse.id} dse={openDse} stls={data.stls} sections={[...new Set(data.dses.map((d) => d.section))]} isAdmin={isAdmin} call={call} refresh={refresh} onBack={() => setOpenId(null)} />}
               {/* Stays mounted behind the tracker, so Back keeps the tab and filters. */}
               <div hidden={!!openDse} className="space-y-4">
                 {isAdmin

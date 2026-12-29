@@ -52,13 +52,15 @@ where username = 'admin';
 
 The website only has the public key, so the tables are closed to it (row level security is on, with no policies). It calls the functions in `supabase/migrations`, and each function checks the login first. Supabase's security advisor lists those functions as warnings; that is expected.
 
-To set up another project: run the migration, then copy `supabase/seed.example.sql` to `supabase/seed.local.sql` (git-ignored), fill it in and run it. `test/database.sql` checks the database rules and rolls back.
+To set up another project: run the migrations in order, then copy `supabase/seed.example.sql` to `supabase/seed.local.sql` (git-ignored), fill it in and run it. `test/database.sql` checks the database rules and rolls back.
 
 ## Training rules
 
 - An absent date is saved with `training_day = NULL`. The pending day moves to the next active date.
-- Projected completion is the start date + 11 days + 1 per absent day. Dates with nothing logged also push it out.
-- Dates are in India time. Every calendar date counts, Sundays included.
-- Each day has 4 scores of 0 to 25. Day End Save locks the day, and Day 12 completes the DSE out of 1200.
+- Projected completion is the 12th training date, plus one per absent day. Dates with nothing logged also push it out.
+- Sundays are not training days and cannot be logged. To count them again, run `create or replace function app_private.skip_sundays() returns boolean language sql immutable set search_path = '' as $$ select false $$;` in the Supabase SQL editor. Nothing else needs to change.
+- Dates are in India time.
+- Each day has 4 scores of 0 to 25. Day End Save locks the day for the STL, and Day 12 completes the DSE out of 1200.
+- The admin can edit a DSE's details, move them to another STL, correct a saved day (stamped `edited_at`) and remove an absence marked by mistake.
 - A DSE is flagged after 2 STL absences or when the average is below 50%.
 - The categories are in `src/lib/training.js` and the syllabus is in `src/data/syllabus.js`.

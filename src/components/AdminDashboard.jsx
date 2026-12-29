@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CircleCheck, Download, Flag, Search, UserPlus } from 'lucide-react'
 import { TOTAL_DAYS, attentionFlags, avgScore, buildCsv, formatDate, projectedCompletion, summariseStls, today } from '../lib/training.js'
-import AssignModal from './AssignModal.jsx'
+import DseModal from './DseModal.jsx'
 import { ProgressBar, Tabs } from './ui.jsx'
 
 const pct = (n) => (n === null ? '–' : `${n}%`)
@@ -46,7 +46,7 @@ export default function AdminDashboard({ data: { stls, dses }, call, refresh, on
         ? <StlTable rows={summariseStls(stls, dses)} onPick={(s) => show({ stl: s.id })} />
         : <DseTable stls={stls} dses={dses} filters={filters} setFilters={setFilters} onOpen={onOpen} />}
 
-      {assigning && <AssignModal stls={stls} sections={unique(dses.map((d) => d.section))} call={call} onClose={() => setAssigning(false)}
+      {assigning && <DseModal stls={stls} sections={unique(dses.map((d) => d.section))} call={call} onClose={() => setAssigning(false)}
         onDone={(message) => { setAssigning(false); setDone(message); refresh() }} />}
     </>
   )

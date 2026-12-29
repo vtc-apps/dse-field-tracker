@@ -17,6 +17,16 @@ test('each absent day pushes the projection by exactly one day', () => {
   assert.equal(projectedCompletion({ ...before, absent_count: 2, last_log_date: '2027-01-05' }, '2027-01-05'), '2027-01-14')
 })
 
+test('Sundays are skipped, and an absence before one moves past it', () => {
+  // 1 Jan 2027 is a Friday, 3 and 10 Jan are Sundays.
+  const d = dse({ skip_sundays: true })
+  assert.equal(projectedCompletion(d, '2026-12-29'), '2027-01-14')
+  const saturday = { ...d, days_done: 7, last_log_date: '2027-01-09' }
+  assert.equal(nextOpenDate(saturday, '2027-01-09'), '2027-01-11')
+  assert.equal(projectedCompletion(saturday, '2027-01-09'), '2027-01-15')
+  assert.equal(projectedCompletion({ ...d, days_done: 2, absent_count: 3, last_log_date: '2027-01-06' }, '2027-01-06'), '2027-01-18')
+})
+
 test('unlogged dates never leave the projection in the past', () => {
   assert.equal(projectedCompletion(dse({ days_done: 3, last_log_date: '2027-01-03' }), '2027-01-20'), '2027-01-28')
 })
