@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Eye, EyeOff, LoaderCircle, Truck } from 'lucide-react'
+import { ChevronDown, Eye, EyeOff } from 'lucide-react'
+import { SYLLABUS } from '../data/syllabus.js'
 import { onChange, rpc } from '../lib/api.js'
 import { ErrorNote, Field } from './ui.jsx'
 
 const NewBadge = ({ count }) => count > 0 && (
-  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-bad">
+  <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-bad">
     <span className="size-2 rounded-full bg-bad" />({count} NEW)
   </span>
 )
@@ -65,13 +66,19 @@ export default function Login({ notice, onSignIn }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-[90dvh] max-w-md flex-col justify-center px-4 py-10">
-      <div className="mb-6 text-center">
-        <span className="mx-auto mb-4 grid size-16 place-items-center rounded-[1.25rem] bg-[#0071e3] shadow-lg shadow-accent/30"><Truck className="size-8" /></span>
-        <h1 className="text-2xl font-bold tracking-tight">DSE Field Tracker</h1>
-        <p className="mt-1 text-sm text-muted">VTC Tradewings, 12-Day On-Field OJT</p>
-      </div>
-      <form onSubmit={submit} className="glass space-y-4 p-5 sm:p-6" noValidate>
+    <main className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <section className="bg-brand px-5 py-6 text-white lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
+        <div>
+          <p className="text-lg font-semibold text-[#cfe3db]">VTC Tradewings</p>
+          <h1 className="mt-1 text-3xl leading-tight font-bold lg:text-5xl">DSE Field Tracker</h1>
+          <p className="mt-2 text-[#cfe3db] lg:text-lg">12-day on-field training for P&amp;G distribution</p>
+        </div>
+        <ol className="mt-10 hidden max-w-lg border-t border-white/25 lg:block">
+          {SYLLABUS.map((day, i) => <li key={i} className="flex gap-4 border-b border-white/25 py-1.5"><span className="num w-14 font-semibold text-[#cfe3db]">Day {i + 1}</span>{day.title}</li>)}
+        </ol>
+      </section>
+      <form onSubmit={submit} className="mx-auto w-full max-w-md space-y-5 px-5 py-8 lg:self-center" noValidate>
+        <h2 className="text-2xl font-bold">Log in</h2>
         <div className="relative" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
           <Field label="Name">
             <span className="relative block">
@@ -84,10 +91,10 @@ export default function Login({ notice, onSignIn }) {
           </Field>
           {chosen?.new_count > 0 && <p className="mt-2"><NewBadge count={chosen.new_count} /></p>}
           {open && !isAdmin && (
-            <ul ref={listRef} id="stl-list" role="listbox" tabIndex={-1} className="absolute top-full z-10 mt-1.5 max-h-72 w-full overflow-y-auto rounded-2xl border border-white/12 bg-[#171e30] p-1.5 shadow-2xl">
+            <ul ref={listRef} id="stl-list" role="listbox" tabIndex={-1} className="absolute top-full z-10 -mt-px max-h-80 w-full overflow-y-auto border border-[#8c9993] bg-white shadow-lg">
               {matches.map((s, i) => (
                 <li key={s.id} id={`stl-${s.id}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); pick(s) }}
-                  className={`flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 hover:bg-white/10 ${i === active ? 'bg-white/10' : ''}`}>
+                  className={`flex cursor-pointer items-center gap-2 border-b border-line px-3 py-2.5 last:border-0 hover:bg-tint ${i === active ? 'bg-tint' : ''}`}>
                   <span className="min-w-0 flex-1 truncate">{s.name} <span className="text-sm text-muted">{s.branch}</span></span>
                   <NewBadge count={s.new_count} />
                 </li>
@@ -100,13 +107,13 @@ export default function Login({ notice, onSignIn }) {
           <span className="relative block">
             <input ref={passwordRef} className="field pr-12" type={show ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none"
               aria-invalid={!!error} aria-describedby="login-error" value={password} onChange={(e) => { setPassword(e.target.value); setError('') }} />
-            <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-lg p-2 text-muted hover:text-white">
+            <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute top-1/2 right-1.5 -translate-y-1/2 p-2 text-muted hover:text-ink">
               {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
             </button>
           </span>
         </Field>
         <div id="login-error"><ErrorNote>{error}</ErrorNote></div>
-        <button className="btn-primary w-full py-3 text-base" disabled={busy}>{busy && <LoaderCircle className="size-4 animate-spin" />}Log in</button>
+        <button className="btn-primary w-full py-3 text-base" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       </form>
     </main>
   )

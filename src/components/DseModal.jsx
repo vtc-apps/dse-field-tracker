@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Save, UserPlus } from 'lucide-react'
 import { today } from '../lib/training.js'
 import { ErrorNote, Field, Modal } from './ui.jsx'
 
@@ -49,9 +48,9 @@ export default function DseModal({ dse, stls, sections, call, onDone, onClose })
         <Field label="Date of joining (DOJ)"><input className="field" required type="date" value={form.doj} onChange={set('doj')} /></Field>
         <Field label="Training start date"><input className="field" required type="date" min={form.doj} value={form.start} onChange={set('start')} /></Field>
         <div className="space-y-3 sm:col-span-2">
-          {dse && form.stl !== dse.stl_id && <p className="text-sm text-warn">The new STL gets a NEW ASSIGNED alert, and the current STL loses access to this DSE.</p>}
+          {dse && form.stl !== dse.stl_id && <p className="bg-warn-bg px-3 py-2 text-sm">The new STL gets a NEW ASSIGNED alert, and the current STL loses access to this DSE.</p>}
           <ErrorNote>{error}</ErrorNote>
-          <button className="btn-primary w-full py-3 text-base" disabled={busy}>{dse ? <><Save className="size-4" />Save changes</> : <><UserPlus className="size-4" />Assign DSE</>}</button>
+          <button className="btn-primary w-full py-3 text-base" disabled={busy}>{dse ? 'Save changes' : 'Assign DSE'}</button>
         </div>
       </form>
     </Modal>

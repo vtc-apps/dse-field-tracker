@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BookOpen, LogOut, Truck } from 'lucide-react'
 import { isDemo, onChange, rpc } from './lib/api.js'
 import { ErrorNote, Loading } from './components/ui.jsx'
 import Login from './components/Login.jsx'
@@ -21,7 +20,7 @@ export default function App() {
   return (
     <>
       {isDemo && (
-        <p className="bg-warn px-4 py-1.5 text-center text-sm font-semibold text-black">
+        <p className="bg-warn-bg px-4 py-1.5 text-center text-sm font-semibold">
           Demo mode: Supabase keys are missing, so data stays in this browser. Log in as admin / demo, or Demo STL One / demo1.
         </p>
       )}
@@ -72,20 +71,21 @@ function Workspace({ session, onSignOut }) {
   const logout = () => { call('app_logout').catch(() => {}); onSignOut() }
 
   return (
-    <div className="mx-auto max-w-[120rem] px-3 pb-10 sm:px-6">
-      <header className="glass sticky top-2 z-20 my-2 flex items-center gap-3 px-3 py-2.5 sm:px-4">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#0071e3]"><Truck className="size-5" /></span>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-semibold leading-tight">DSE Field Tracker</h1>
-          <p className="truncate text-xs text-muted">{session.name}{session.branch && `, ${session.branch}`}</p>
+    <>
+      <header className="sticky top-0 z-20 bg-brand text-white">
+        <div className="mx-auto flex max-w-[120rem] items-center gap-4 px-4 py-2.5 sm:px-6">
+          <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-4">
+            <h1 className="truncate text-xl font-bold">VTC Tradewings <span className="hidden font-semibold sm:inline">DSE Field Tracker</span></h1>
+            <p className="truncate text-sm text-[#cfe3db]">{session.name}{session.branch && `, ${session.branch}`}</p>
+          </div>
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline focus-visible:outline-white" onClick={() => setShowSyllabus(true)} aria-label="View full 12-day syllabus">
+            <span className="hidden sm:inline">View Full 12-Day Syllabus</span><span className="sm:hidden">Syllabus</span>
+          </button>
+          <button className="py-1.5 font-semibold underline-offset-4 hover:underline focus-visible:outline-white" onClick={logout}>Log out</button>
         </div>
-        <button className="btn-quiet px-3" onClick={() => setShowSyllabus(true)} aria-label="View full 12-day syllabus">
-          <BookOpen className="size-4" /><span className="hidden sm:inline">View Full 12-Day Syllabus</span><span className="sm:hidden">Syllabus</span>
-        </button>
-        <button className="btn-quiet px-3" onClick={logout} aria-label="Log out"><LogOut className="size-4" /></button>
       </header>
 
-      <main className="mt-4 space-y-4">
+      <main className="mx-auto max-w-[120rem] space-y-4 px-4 pt-4 pb-12 sm:px-6">
         <ErrorNote>{error}</ErrorNote>
         {!data ? !error && <Loading />
           : <>
@@ -99,6 +99,6 @@ function Workspace({ session, onSignOut }) {
             </>}
       </main>
       {showSyllabus && <SyllabusModal onClose={() => setShowSyllabus(false)} />}
-    </div>
+    </>
   )
 }

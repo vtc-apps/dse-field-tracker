@@ -1,7 +1,16 @@
-# Publishes to GitHub Pages. Run it from the Actions tab after choosing
-# "GitHub Actions" under Settings > Pages.
+# Builds the app and publishes it to GitHub Pages on every push to main.
+# If Settings > Pages is still on "Deploy from a branch", GitHub also publishes
+# the raw source, which shows a blank page. The workflow_run trigger publishes
+# the built app again straight after that.
 name: Deploy to GitHub Pages
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [pages-build-deployment, pages build and deployment]
+    types: [completed]
+  workflow_dispatch:
+concurrency: pages-app
 permissions:
   contents: read
   pages: write

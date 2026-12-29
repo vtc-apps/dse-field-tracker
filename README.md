@@ -2,6 +2,8 @@
 
 12-day on-field OJT tracker for new DSEs in the VTC Tradewings P&G distribution team. The admin assigns DSEs to STLs. Each STL scores 12 training days, and a day the STL is absent carries forward instead of being used up.
 
+**Live app:** https://vtc-apps.github.io/dse-field-tracker/
+
 Built with React, Vite, Tailwind CSS and Supabase.
 
 ## Run it
@@ -24,8 +26,8 @@ If the values are missing, the app runs in **demo mode**: a yellow banner shows,
 
 ## Deploy
 
-- **Coolify:** add this repository and choose the Dockerfile build pack, port 80.
-- **GitHub Pages:** under Settings > Pages choose "GitHub Actions", then run the "Deploy to GitHub Pages" workflow. Pages on a private repository needs a paid GitHub plan.
+- **GitHub Pages (current host):** every push to `main` builds and publishes the app. Under Settings > Pages, set Source to "GitHub Actions".
+- **Coolify or any Docker host:** use the Dockerfile, port 80.
 
 ## Logins
 
