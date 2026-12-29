@@ -1,0 +1,48 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { attentionFlags, avgScore, buildCsv, nextOpenDate, projectedCompletion } from '../src/lib/training.js'
+import { SYLLABUS } from '../src/data/syllabus.js'
+
+const dse = (extra) => ({ id: 'd', stl_id: 's', name: 'A', status: 'active', training_start_date: '2027-01-01', days_done: 0, absent_count: 0, last_log_date: null, last_present_date: null, total_score: 0, ...extra })
+
+test('projection is start + 11 days when every date is logged', () => {
+  assert.equal(projectedCompletion(dse(), '2026-12-29'), '2027-01-12')
+  assert.equal(projectedCompletion(dse({ days_done: 3, last_log_date: '2027-01-03' }), '2027-01-03'), '2027-01-12')
+})
+
+test('each absent day pushes the projection by exactly one day', () => {
+  const before = dse({ days_done: 3, last_log_date: '2027-01-03' })
+  assert.equal(projectedCompletion(before, '2027-01-04'), '2027-01-12')
+  assert.equal(projectedCompletion({ ...before, absent_count: 1, last_log_date: '2027-01-04' }, '2027-01-04'), '2027-01-13')
+  assert.equal(projectedCompletion({ ...before, absent_count: 2, last_log_date: '2027-01-05' }, '2027-01-05'), '2027-01-14')
+})
+
+test('unlogged dates never leave the projection in the past', () => {
+  assert.equal(projectedCompletion(dse({ days_done: 3, last_log_date: '2027-01-03' }), '2027-01-20'), '2027-01-28')
+})
+
+test('a completed DSE shows the real completion date', () => {
+  assert.equal(projectedCompletion(dse({ status: 'completed', days_done: 12, last_present_date: '2027-01-15' }), '2027-02-01'), '2027-01-15')
+})
+
+test('the next open date moves to tomorrow once today is logged', () => {
+  assert.equal(nextOpenDate(dse(), '2027-01-05'), '2027-01-05')
+  assert.equal(nextOpenDate(dse({ last_log_date: '2027-01-05' }), '2027-01-05'), '2027-01-06')
+})
+
+test('attention flags: 2+ absences or an average below 50%', () => {
+  assert.deepEqual(attentionFlags(dse({ absent_count: 1, days_done: 2, total_score: 100 })), [])
+  assert.equal(attentionFlags(dse({ absent_count: 2, days_done: 2, total_score: 99 })).length, 2)
+  assert.deepEqual(attentionFlags(dse()), [])
+  assert.equal(avgScore([dse()]), null)
+})
+
+test('CSV quotes commas and neutralises formulas', () => {
+  const csv = buildCsv([{ id: 's', name: 'STL', branch: 'Noida' }], [dse({ name: '=HYPERLINK("x")', section: 'Route 1, East' })])
+  assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`) && csv.includes('"Route 1, East"'))
+})
+
+test('the syllabus covers 12 days', () => {
+  assert.equal(SYLLABUS.length, 12)
+  assert.ok(SYLLABUS.every((d) => d.items.length >= 4))
+})
