@@ -14,7 +14,7 @@ export const getLang = () => lang
 export function setLang(next) {
   lang = next
   document.documentElement.lang = next
-  document.title = `${t('DSE Field Tracker')} | VTC Tradewings`
+  document.title = 'VTC E-GURUKUL | VTC Tradewings'
   try { localStorage.setItem(KEY, next) } catch { /* the choice lasts until reload */ }
 }
 

@@ -1,4 +1,4 @@
-# DSE Field Tracker
+# VTC E-GURUKUL (DSE Field Tracker)
 
 12-day on-field OJT tracker for new DSEs in the VTC Tradewings P&G distribution team. The admin assigns DSEs to STLs. Each STL scores 12 training days, and a day the STL is absent carries forward instead of being used up.
 

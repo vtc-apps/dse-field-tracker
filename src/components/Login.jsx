@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Eye, EyeOff } from 'lucide-react'
-import logo from '../assets/vtc-logo.webp'
+import logo from '../assets/gurukul-logo.webp'
 import { syllabus, t } from '../lib/i18n.js'
 import { onChange, rpc } from '../lib/api.js'
 import { ErrorNote, Field } from './ui.jsx'
@@ -71,11 +71,10 @@ export default function Login({ notice, onSignIn, toggle }) {
       <section className="bg-white px-5 py-6 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
         <div>
           <div className="flex items-start justify-between gap-4">
-            <img src={logo} alt="VTC Tradewings" width="540" height="180" className="h-12 w-auto lg:h-24" />
+            <h1 className="w-56 lg:w-full lg:max-w-md"><img src={logo} alt="VTC E-GURUKUL. Learn, Grow, Excel" width="1200" height="540" className="h-auto w-full" /></h1>
             {toggle}
           </div>
-          <h1 className="mt-4 lg:mt-8 text-3xl leading-tight font-bold lg:text-5xl">{t('DSE Field Tracker')}</h1>
-          <p className="mt-1 text-muted lg:mt-2 lg:text-lg">{t('12-day on-field training for P&G distribution')}</p>
+          <p className="mt-4 text-muted lg:mt-6 lg:text-lg">{t('12-day on-field training for P&G distribution')}</p>
         </div>
         <ol className="mt-10 hidden max-w-lg border-t border-line lg:block">
           {syllabus().map((day, i) => <li key={i} className="flex gap-4 border-b border-line py-1.5"><span className="num w-16 shrink-0 font-semibold text-brand">{t(`Day ${i + 1}`)}</span>{day.title}</li>)}

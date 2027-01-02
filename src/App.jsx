@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import logo from './assets/vtc-logo.webp'
+import logo from './assets/gurukul-logo-small.webp'
 import { isDemo, onChange, rpc } from './lib/api.js'
 import { getLang, setLang, t } from './lib/i18n.js'
 import { ErrorNote, LangToggle, Loading } from './components/ui.jsx'
@@ -82,9 +82,9 @@ function Workspace({ session, onSignOut, toggle }) {
     <>
       <header className="sticky top-0 z-20 border-b-[3px] border-bright bg-white">
         <div className="mx-auto flex max-w-[120rem] flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-2 sm:flex-nowrap sm:px-6 sm:py-2.5">
-          <img src={logo} alt="VTC" width="540" height="180" className="mr-auto h-8 w-auto sm:mr-0 sm:h-9" />
+          <img src={logo} alt="" width="600" height="200" className="mr-auto h-9 w-auto sm:mr-0 sm:h-12" />
           <div className="order-last min-w-0 basis-full sm:order-none sm:flex sm:flex-1 sm:basis-0 sm:items-baseline sm:gap-4">
-            <h1 className="sr-only truncate text-xl leading-tight font-bold sm:not-sr-only">{t('DSE Field Tracker')}</h1>
+            <h1 className="sr-only">VTC E-GURUKUL</h1>
             <p className="text-sm leading-tight font-semibold sm:truncate sm:font-normal sm:text-muted">{session.name}{session.branch && `, ${session.branch}`}</p>
           </div>
           {toggle}

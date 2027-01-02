@@ -1,7 +1,6 @@
 // Interface text in Hindi, keyed by the English. See i18n.js.
 export const HI = {
   // Header and login
-  'DSE Field Tracker': 'DSE फील्ड ट्रैकर',
   'View full 12-day syllabus': 'पूरा 12 दिन का सिलेबस देखें',
   'View Full 12-Day Syllabus': 'पूरा 12 दिन का सिलेबस देखें',
   'Syllabus': 'सिलेबस',
